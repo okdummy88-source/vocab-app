@@ -11,11 +11,11 @@
     <meta name="apple-mobile-web-app-status-bar-style" content="default">
     <meta name="apple-mobile-web-app-title" content="英文生字隨身學">
     <meta name="mobile-web-app-capable" content="yes">
-    <meta name="theme-color" content="#4f46e5">
+    <meta name="theme-color" content="#14532d">
 
     <!-- 內嵌 SVG 圖示 (Favicon 與 Apple Touch Icon) -->
-    <link rel="apple-touch-icon" href="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%234f46e5'/><text x='50' y='66' font-size='48' font-family='sans-serif' font-weight='bold' fill='white' text-anchor='middle'>Aa</text></svg>">
-    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%234f46e5'/><text x='50' y='66' font-size='48' font-family='sans-serif' font-weight='bold' fill='white' text-anchor='middle'>Aa</text></svg>">
+    <link rel="apple-touch-icon" href="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%2314532d'/><text x='50' y='66' font-size='48' font-family='sans-serif' font-weight='bold' fill='white' text-anchor='middle'>Aa</text></svg>">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%2314532d'/><text x='50' y='66' font-size='48' font-family='sans-serif' font-weight='bold' fill='white' text-anchor='middle'>Aa</text></svg>">
 
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
@@ -66,43 +66,43 @@
 
         /* 朗讀中脈衝動畫 */
         @keyframes pulse-ring {
-            0% { transform: scale(0.96); box-shadow: 0 0 0 0 rgba(79, 70, 229, 0.45); }
-            70% { transform: scale(1.03); box-shadow: 0 0 0 10px rgba(79, 70, 229, 0); }
-            100% { transform: scale(0.96); box-shadow: 0 0 0 0 rgba(79, 70, 229, 0); }
+            0% { transform: scale(0.96); box-shadow: 0 0 0 0 rgba(20, 83, 45, 0.45); }
+            70% { transform: scale(1.03); box-shadow: 0 0 0 10px rgba(20, 83, 45, 0); }
+            100% { transform: scale(0.96); box-shadow: 0 0 0 0 rgba(20, 83, 45, 0); }
         }
         .speaking-active {
             animation: pulse-ring 1.15s infinite;
         }
     </style>
 </head>
-<body class="bg-slate-100 text-slate-800 h-[100dvh] flex flex-col overflow-hidden select-none">
+<body class="bg-stone-50 text-stone-800 h-[100dvh] flex flex-col overflow-hidden select-none">
 
     <!-- ==================== 1. 頂部導覽列 ==================== -->
-    <header class="bg-white/95 backdrop-blur-md border-b border-slate-200 px-4 py-2.5 pt-safe flex items-center justify-between shrink-0 z-20">
+    <header class="bg-white/95 backdrop-blur-md border-b border-emerald-950/10 px-4 py-2.5 pt-safe flex items-center justify-between shrink-0 z-20">
         <div class="flex items-center gap-2.5 min-w-0">
-            <div class="w-9 h-9 rounded-xl bg-indigo-600 text-white flex items-center justify-center font-bold text-base shadow-xs shrink-0">
+            <div class="w-9 h-9 rounded-xl bg-green-900 text-white flex items-center justify-center font-bold text-base shadow-xs shrink-0">
                 Aa
             </div>
             <div class="min-w-0">
-                <h1 class="font-bold text-base text-slate-900 leading-tight truncate">英文生字隨身學</h1>
-                <p id="header-stats" class="text-[11px] text-slate-500 truncate">已學會 0 / 8 個生字</p>
+                <h1 class="font-bold text-base text-stone-900 leading-tight truncate">英文生字隨身學</h1>
+                <p id="header-stats" class="text-[11px] text-stone-500 truncate">已學會 0 / 8 個生字</p>
             </div>
         </div>
 
         <div class="flex items-center gap-1.5 shrink-0">
             <!-- 英文口音切換 (預設 en-GB 英式，可切換 en-US 美式) -->
-            <button id="btn-accent" type="button" onclick="toggleAccent()" class="px-2.5 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 active:scale-95 transition text-xs font-semibold text-slate-700 flex items-center gap-1 border border-slate-200" title="切換英文發音口音">
+            <button id="btn-accent" type="button" onclick="toggleAccent()" class="px-2.5 py-1.5 rounded-xl bg-emerald-50/70 hover:bg-emerald-100/80 active:scale-95 transition text-xs font-semibold text-green-950 flex items-center gap-1 border border-emerald-200/80" title="切換英文發音口音">
                 <span id="accent-flag">🇬🇧</span>
                 <span id="accent-label">英式</span>
             </button>
 
             <!-- 朗讀語速切換 (1.0x / 0.7x) -->
-            <button id="btn-speed" type="button" onclick="toggleSpeed()" class="px-2.5 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 active:scale-95 transition text-xs font-semibold text-slate-700 border border-slate-200" title="切換朗讀語速">
+            <button id="btn-speed" type="button" onclick="toggleSpeed()" class="px-2.5 py-1.5 rounded-xl bg-emerald-50/70 hover:bg-emerald-100/80 active:scale-95 transition text-xs font-semibold text-green-950 border border-emerald-200/80" title="切換朗讀語速">
                 <span id="speed-label">1.0x</span>
             </button>
 
             <!-- 加入主畫面說明按鈕 -->
-            <button id="btn-install-guide" type="button" onclick="openInstallModal()" class="p-2 rounded-xl text-indigo-600 hover:bg-indigo-50 active:scale-95 transition" title="加入主畫面教學">
+            <button id="btn-install-guide" type="button" onclick="openInstallModal()" class="p-2 rounded-xl text-green-800 hover:bg-emerald-50 active:scale-95 transition" title="加入主畫面教學">
                 <i data-lucide="smartphone" class="w-5 h-5"></i>
             </button>
         </div>
@@ -115,15 +115,15 @@
         <section id="tab-flashcards" class="h-full flex flex-col justify-between pb-1 gap-2.5">
             <!-- 篩選列與目前索引計數器 (無頂部進度條) -->
             <div class="flex items-center justify-between shrink-0">
-                <div class="inline-flex rounded-xl bg-slate-200/80 p-1 text-xs font-medium">
-                    <button id="filter-all" type="button" onclick="setCardFilter('all')" class="px-3 py-1 rounded-lg bg-white text-indigo-600 shadow-xs transition">
+                <div class="inline-flex rounded-xl bg-emerald-950/10 p-1 text-xs font-medium">
+                    <button id="filter-all" type="button" onclick="setCardFilter('all')" class="px-3 py-1 rounded-lg bg-white text-green-800 font-semibold shadow-xs transition">
                         全部生字
                     </button>
-                    <button id="filter-review" type="button" onclick="setCardFilter('review')" class="px-3 py-1 rounded-lg text-slate-600 transition">
+                    <button id="filter-review" type="button" onclick="setCardFilter('review')" class="px-3 py-1 rounded-lg text-stone-600 transition">
                         需要複習
                     </button>
                 </div>
-                <span id="card-counter" class="text-xs font-semibold text-slate-600 bg-white px-3 py-1 rounded-full border border-slate-200">
+                <span id="card-counter" class="text-xs font-semibold text-green-950 bg-white px-3 py-1 rounded-full border border-emerald-200/80">
                     1 / 8
                 </span>
             </div>
@@ -133,50 +133,50 @@
                 <div id="flashcard-inner" onclick="flipCard()" class="w-full h-full max-h-[430px] relative transform-style-3d cursor-pointer">
 
                     <!-- 卡片正面 -->
-                    <div class="absolute inset-0 backface-hidden bg-white rounded-3xl shadow-sm border border-slate-200/90 p-5 flex flex-col justify-between">
+                    <div class="absolute inset-0 backface-hidden bg-white rounded-3xl shadow-sm border border-emerald-900/15 p-5 flex flex-col justify-between">
                         <div class="flex items-center justify-between gap-2">
-                            <span id="card-status-badge" class="text-xs font-semibold px-2.5 py-1 rounded-full bg-amber-100 text-amber-700">
+                            <span id="card-status-badge" class="text-xs font-semibold px-2.5 py-1 rounded-full bg-emerald-100 text-green-900">
                                 需要複習
                             </span>
-                            <span class="text-xs text-slate-400 flex items-center gap-1">
+                            <span class="text-xs text-stone-400 flex items-center gap-1">
                                 <i data-lucide="rotate-cw" class="w-3.5 h-3.5"></i> 點擊卡片翻面
                             </span>
                         </div>
 
                         <div class="text-center my-auto space-y-2.5">
-                            <span id="card-pos" class="inline-block text-xs font-bold text-indigo-600 bg-indigo-50 px-3 py-1 rounded-full">
+                            <span id="card-pos" class="inline-block text-xs font-bold text-green-800 bg-emerald-50 border border-emerald-200/70 px-3 py-1 rounded-full">
                                 v.
                             </span>
-                            <h2 id="card-word" class="text-3xl sm:text-4xl font-bold text-slate-900 tracking-tight break-words">
+                            <h2 id="card-word" class="text-3xl sm:text-4xl font-bold text-stone-900 tracking-tight break-words">
                                 procrastinate
                             </h2>
-                            <p id="card-phonetic" class="text-sm sm:text-base text-slate-500 font-mono">
+                            <p id="card-phonetic" class="text-sm sm:text-base text-stone-500 font-mono">
                                 /prəˈkræs.tɪ.neɪt/
                             </p>
 
                             <div class="pt-1.5 flex justify-center">
-                                <button id="btn-card-speak-word" type="button" onclick="event.stopPropagation(); speakCurrentWord(this)" class="w-16 h-16 rounded-full bg-indigo-600 hover:bg-indigo-700 active:scale-95 text-white shadow-md shadow-indigo-200 flex items-center justify-center transition" title="朗讀英文單字">
+                                <button id="btn-card-speak-word" type="button" onclick="event.stopPropagation(); speakCurrentWord(this)" class="w-16 h-16 rounded-full bg-green-800 hover:bg-green-900 active:scale-95 text-white shadow-md shadow-emerald-900/20 flex items-center justify-center transition" title="朗讀英文單字">
                                     <i data-lucide="volume-2" class="w-7 h-7"></i>
                                 </button>
                             </div>
-                            <p class="text-xs text-slate-400">點擊喇叭聆聽英文發音</p>
+                            <p class="text-xs text-stone-400">點擊喇叭聆聽英文發音</p>
                         </div>
 
-                        <div class="text-center text-[11px] text-slate-400">
+                        <div class="text-center text-[11px] text-stone-400">
                             支援英式 / 美式發音與語速切換
                         </div>
                     </div>
 
                     <!-- 卡片背面 (無底部翻面提示文字) -->
-                    <div class="absolute inset-0 backface-hidden rotate-y-180 bg-indigo-950 text-white rounded-3xl shadow-md p-5 flex flex-col justify-between">
-                        <div class="flex items-center justify-between border-b border-indigo-800/80 pb-3 shrink-0">
+                    <div class="absolute inset-0 backface-hidden rotate-y-180 bg-green-950 text-white rounded-3xl shadow-md p-5 flex flex-col justify-between">
+                        <div class="flex items-center justify-between border-b border-emerald-800/70 pb-3 shrink-0">
                             <div class="flex items-center gap-2 min-w-0">
-                                <span id="card-back-word" class="font-bold text-lg text-indigo-200 truncate">procrastinate</span>
-                                <button id="btn-card-back-speak-word" type="button" onclick="event.stopPropagation(); speakCurrentWord(this)" class="p-1.5 rounded-full bg-indigo-800 hover:bg-indigo-700 active:scale-90 text-white transition shrink-0" title="朗讀英文單字">
+                                <span id="card-back-word" class="font-bold text-lg text-emerald-100 truncate">procrastinate</span>
+                                <button id="btn-card-back-speak-word" type="button" onclick="event.stopPropagation(); speakCurrentWord(this)" class="p-1.5 rounded-full bg-emerald-800/80 hover:bg-emerald-700 active:scale-90 text-white transition shrink-0" title="朗讀英文單字">
                                     <i data-lucide="volume-2" class="w-4 h-4"></i>
                                 </button>
                             </div>
-                            <button id="btn-flip-front" type="button" onclick="event.stopPropagation(); flipCard()" class="text-xs text-indigo-200 hover:text-white bg-indigo-900/80 px-2.5 py-1.5 rounded-xl flex items-center gap-1 transition shrink-0">
+                            <button id="btn-flip-front" type="button" onclick="event.stopPropagation(); flipCard()" class="text-xs text-emerald-100 hover:text-white bg-emerald-900/90 px-2.5 py-1.5 rounded-xl flex items-center gap-1 transition shrink-0">
                                 <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i> 翻回正面
                             </button>
                         </div>
@@ -185,30 +185,30 @@
                             <!-- 中文解釋 + 朗讀中文 (嚴格 zh-CN 普通話) -->
                             <div class="flex items-start justify-between gap-3">
                                 <div class="flex-1 min-w-0">
-                                    <p class="text-xs font-medium text-indigo-300 mb-1">中文解釋</p>
+                                    <p class="text-xs font-medium text-emerald-300 mb-1">中文解釋</p>
                                     <p id="card-meaning" class="text-xl sm:text-2xl font-bold text-white leading-snug break-words">
                                         拖延；耽擱；把事情推遲
                                     </p>
                                 </div>
-                                <button id="btn-card-speak-chinese" type="button" onclick="event.stopPropagation(); speakCurrentChinese(this)" class="shrink-0 px-3 py-2 rounded-xl bg-indigo-700 hover:bg-indigo-600 active:scale-95 text-xs font-semibold text-white flex items-center gap-1.5 border border-indigo-600 transition" title="朗讀中文解釋（普通話）">
+                                <button id="btn-card-speak-chinese" type="button" onclick="event.stopPropagation(); speakCurrentChinese(this)" class="shrink-0 px-3 py-2 rounded-xl bg-emerald-800 hover:bg-emerald-700 active:scale-95 text-xs font-semibold text-white flex items-center gap-1.5 border border-emerald-700/80 transition" title="朗讀中文解釋（普通話）">
                                     <i data-lucide="volume-2" class="w-4 h-4"></i>
                                     <span>朗讀中文</span>
                                 </button>
                             </div>
 
                             <!-- 實用例句 + 朗讀例句 -->
-                            <div class="bg-indigo-900/75 rounded-2xl p-3.5 border border-indigo-800/80 space-y-2">
+                            <div class="bg-emerald-900/70 rounded-2xl p-3.5 border border-emerald-800/80 space-y-2">
                                 <div class="flex items-center justify-between gap-2">
-                                    <span class="text-xs font-medium text-indigo-300">實用例句</span>
-                                    <button id="btn-card-speak-example" type="button" onclick="event.stopPropagation(); speakCurrentExample(this)" class="px-2.5 py-1 rounded-lg bg-indigo-700 hover:bg-indigo-600 active:scale-95 text-xs font-semibold text-white flex items-center gap-1 transition">
+                                    <span class="text-xs font-medium text-emerald-300">實用例句</span>
+                                    <button id="btn-card-speak-example" type="button" onclick="event.stopPropagation(); speakCurrentExample(this)" class="px-2.5 py-1 rounded-lg bg-emerald-800 hover:bg-emerald-700 active:scale-95 text-xs font-semibold text-white flex items-center gap-1 transition">
                                         <i data-lucide="volume-2" class="w-3.5 h-3.5"></i>
                                         <span>朗讀例句</span>
                                     </button>
                                 </div>
-                                <p id="card-example-en" class="text-sm text-white leading-relaxed font-medium">
+                                <p id="card-example-en" class="text-base sm:text-lg text-white leading-relaxed font-medium">
                                     Stop procrastinating and start working on your project today.
                                 </p>
-                                <p id="card-example-zh" class="text-xs text-indigo-200 leading-relaxed">
+                                <p id="card-example-zh" class="text-sm sm:text-base text-emerald-100 leading-relaxed">
                                     別再拖延了，今天就開始做你的專案吧。
                                 </p>
                             </div>
@@ -221,19 +221,19 @@
             <!-- 底部操作按鈕 -->
             <div class="space-y-2 shrink-0">
                 <div class="grid grid-cols-2 gap-2.5">
-                    <button id="btn-mark-review" type="button" onclick="setCurrentCardStatus('review')" class="py-2.5 px-3 rounded-2xl bg-amber-50 hover:bg-amber-100 active:scale-95 text-amber-700 border border-amber-200 font-semibold text-sm flex items-center justify-center gap-1.5 transition">
+                    <button id="btn-mark-review" type="button" onclick="setCurrentCardStatus('review')" class="py-2.5 px-3 rounded-2xl bg-emerald-50 hover:bg-emerald-100 active:scale-95 text-green-900 border border-emerald-300/80 font-semibold text-sm flex items-center justify-center gap-1.5 transition">
                         <i data-lucide="bookmark" class="w-4 h-4"></i> 需要複習
                     </button>
-                    <button id="btn-mark-learned" type="button" onclick="setCurrentCardStatus('learned')" class="py-2.5 px-3 rounded-2xl bg-emerald-50 hover:bg-emerald-100 active:scale-95 text-emerald-700 border border-emerald-200 font-semibold text-sm flex items-center justify-center gap-1.5 transition">
+                    <button id="btn-mark-learned" type="button" onclick="setCurrentCardStatus('learned')" class="py-2.5 px-3 rounded-2xl bg-green-700 hover:bg-green-800 active:scale-95 text-white border border-green-800 font-semibold text-sm flex items-center justify-center gap-1.5 transition">
                         <i data-lucide="check-circle-2" class="w-4 h-4"></i> 已學會
                     </button>
                 </div>
 
                 <div class="grid grid-cols-2 gap-2.5">
-                    <button id="btn-prev-card" type="button" onclick="prevCard()" class="py-3 px-4 rounded-2xl bg-white hover:bg-slate-50 active:scale-95 text-slate-700 border border-slate-200 font-semibold text-sm flex items-center justify-center gap-1 shadow-xs transition">
+                    <button id="btn-prev-card" type="button" onclick="prevCard()" class="py-3 px-4 rounded-2xl bg-white hover:bg-emerald-50/60 active:scale-95 text-green-950 border border-emerald-200 font-semibold text-sm flex items-center justify-center gap-1 shadow-xs transition">
                         <i data-lucide="chevron-left" class="w-4 h-4"></i> 上一個
                     </button>
-                    <button id="btn-next-card" type="button" onclick="nextCard()" class="py-3 px-4 rounded-2xl bg-indigo-600 hover:bg-indigo-700 active:scale-95 text-white font-semibold text-sm flex items-center justify-center gap-1 shadow-xs transition">
+                    <button id="btn-next-card" type="button" onclick="nextCard()" class="py-3 px-4 rounded-2xl bg-green-800 hover:bg-green-900 active:scale-95 text-white font-semibold text-sm flex items-center justify-center gap-1 shadow-xs transition">
                         下一個 <i data-lucide="chevron-right" class="w-4 h-4"></i>
                     </button>
                 </div>
@@ -242,16 +242,16 @@
 
         <!-- ---------------- 分頁 2：生字庫 ---------------- -->
         <section id="tab-vocab" class="hidden space-y-3 pb-6">
-            <div class="sticky top-0 bg-slate-100 pt-0.5 pb-2 z-10 flex items-center gap-2">
+            <div class="sticky top-0 bg-stone-50 pt-0.5 pb-2 z-10 flex items-center gap-2">
                 <div class="relative flex-1 min-w-0">
-                    <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
-                    <input id="vocab-search-input" type="text" oninput="renderVocabList()" placeholder="搜尋英文或中文..." class="w-full pl-9 pr-3 py-2.5 rounded-2xl bg-white border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                    <i data-lucide="search" class="w-4 h-4 text-stone-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+                    <input id="vocab-search-input" type="text" oninput="renderVocabList()" placeholder="搜尋英文或中文..." class="w-full pl-9 pr-3 py-2.5 rounded-2xl bg-white border border-emerald-900/15 text-sm focus:outline-none focus:ring-2 focus:ring-green-700">
                 </div>
-                <button id="btn-open-transfer" type="button" onclick="openTransferModal()" class="px-3 py-2.5 rounded-2xl bg-white hover:bg-slate-50 active:scale-95 text-slate-700 border border-slate-200 font-semibold text-xs sm:text-sm flex items-center gap-1 shadow-xs shrink-0 transition" title="匯出 / 匯入 Tab CSV">
-                    <i data-lucide="arrow-up-down" class="w-4 h-4 text-indigo-600"></i>
+                <button id="btn-open-transfer" type="button" onclick="openTransferModal()" class="px-3 py-2.5 rounded-2xl bg-white hover:bg-emerald-50/70 active:scale-95 text-green-950 border border-emerald-200 font-semibold text-xs sm:text-sm flex items-center gap-1 shadow-xs shrink-0 transition" title="匯出 / 匯入 Tab CSV">
+                    <i data-lucide="arrow-up-down" class="w-4 h-4 text-green-700"></i>
                     <span>匯出/入</span>
                 </button>
-                <button id="btn-open-add-word" type="button" onclick="openAddModal()" class="px-3.5 py-2.5 rounded-2xl bg-indigo-600 hover:bg-indigo-700 active:scale-95 text-white font-semibold text-xs sm:text-sm flex items-center gap-1 shadow-xs shrink-0 transition">
+                <button id="btn-open-add-word" type="button" onclick="openAddModal()" class="px-3.5 py-2.5 rounded-2xl bg-green-800 hover:bg-green-900 active:scale-95 text-white font-semibold text-xs sm:text-sm flex items-center gap-1 shadow-xs shrink-0 transition">
                     <i data-lucide="plus" class="w-4 h-4"></i>
                     <span>新增</span>
                 </button>
@@ -263,19 +263,19 @@
 
         <!-- ---------------- 分頁 3：小測驗 (僅聽音辨義選擇題) ---------------- -->
         <section id="tab-quiz" class="hidden h-full flex flex-col justify-between pb-1 gap-2.5">
-            <div class="my-auto bg-white rounded-3xl shadow-sm border border-slate-200/90 p-4 sm:p-5 space-y-3 overflow-y-auto no-scrollbar">
-                <div class="flex items-center justify-between text-xs text-slate-500">
-                    <span>測驗得分：<strong id="quiz-score" class="text-indigo-600 text-sm">0</strong></span>
+            <div class="my-auto bg-white rounded-3xl shadow-sm border border-emerald-900/15 p-4 sm:p-5 space-y-3 overflow-y-auto no-scrollbar">
+                <div class="flex items-center justify-between text-xs text-stone-500">
+                    <span>測驗得分：<strong id="quiz-score" class="text-green-800 text-sm">0</strong></span>
                     <span>聽音辨義（選擇題）</span>
                 </div>
 
                 <!-- 緊湊喇叭按鈕 -->
                 <div class="text-center space-y-1 py-0.5">
-                    <button id="btn-quiz-speak" type="button" onclick="speakQuizWord(this)" class="w-14 h-14 mx-auto rounded-full bg-indigo-50 hover:bg-indigo-100 active:scale-95 text-indigo-600 border-2 border-indigo-200 flex items-center justify-center transition" title="重播英文發音">
+                    <button id="btn-quiz-speak" type="button" onclick="speakQuizWord(this)" class="w-14 h-14 mx-auto rounded-full bg-emerald-50 hover:bg-emerald-100 active:scale-95 text-green-800 border-2 border-emerald-300 flex items-center justify-center transition" title="重播英文發音">
                         <i data-lucide="volume-2" class="w-6 h-6"></i>
                     </button>
-                    <p class="text-[11px] text-slate-400">點擊圖示重播英文發音</p>
-                    <p id="quiz-phonetic" class="text-xs font-mono text-slate-500 hidden"></p>
+                    <p class="text-[11px] text-stone-400">點擊圖示重播英文發音</p>
+                    <p id="quiz-phonetic" class="text-xs font-mono text-stone-500 hidden"></p>
                 </div>
 
                 <!-- 四選一選項 -->
@@ -285,24 +285,24 @@
                 <div id="quiz-feedback" class="hidden p-3 rounded-2xl text-center text-xs sm:text-sm font-semibold"></div>
             </div>
 
-            <button id="btn-quiz-next" type="button" onclick="nextQuizQuestion()" class="w-full py-3 rounded-2xl bg-slate-800 hover:bg-slate-900 active:scale-95 text-white font-semibold text-sm shrink-0 transition">
+            <button id="btn-quiz-next" type="button" onclick="nextQuizQuestion()" class="w-full py-3 rounded-2xl bg-green-900 hover:bg-green-950 active:scale-95 text-white font-semibold text-sm shrink-0 transition">
                 下一題 ➔
             </button>
         </section>
     </main>
 
     <!-- ==================== 3. 底部導覽列 ==================== -->
-    <nav class="bg-white border-t border-slate-200 px-4 py-2 pb-safe shrink-0 z-20">
+    <nav class="bg-white border-t border-emerald-950/10 px-4 py-2 pb-safe shrink-0 z-20">
         <div class="max-w-md mx-auto grid grid-cols-3 gap-1">
-            <button id="nav-flashcards" type="button" onclick="switchTab('flashcards')" class="flex flex-col items-center justify-center gap-1 py-1 text-indigo-600 transition">
+            <button id="nav-flashcards" type="button" onclick="switchTab('flashcards')" class="flex flex-col items-center justify-center gap-1 py-1 text-green-800 transition">
                 <i data-lucide="layers" class="w-5 h-5"></i>
                 <span class="text-[11px] font-bold">生字卡</span>
             </button>
-            <button id="nav-vocab" type="button" onclick="switchTab('vocab')" class="flex flex-col items-center justify-center gap-1 py-1 text-slate-400 hover:text-slate-600 transition">
+            <button id="nav-vocab" type="button" onclick="switchTab('vocab')" class="flex flex-col items-center justify-center gap-1 py-1 text-stone-400 hover:text-stone-600 transition">
                 <i data-lucide="book-open" class="w-5 h-5"></i>
                 <span class="text-[11px] font-medium">生字庫</span>
             </button>
-            <button id="nav-quiz" type="button" onclick="switchTab('quiz')" class="flex flex-col items-center justify-center gap-1 py-1 text-slate-400 hover:text-slate-600 transition">
+            <button id="nav-quiz" type="button" onclick="switchTab('quiz')" class="flex flex-col items-center justify-center gap-1 py-1 text-stone-400 hover:text-stone-600 transition">
                 <i data-lucide="headphones" class="w-5 h-5"></i>
                 <span class="text-[11px] font-medium">小測驗</span>
             </button>
@@ -310,11 +310,11 @@
     </nav>
 
     <!-- ==================== 彈窗 1：新增 / 編輯生字 ==================== -->
-    <div id="modal-word-form" class="fixed inset-0 bg-slate-900/50 backdrop-blur-xs hidden items-end sm:items-center justify-center z-50 p-0 sm:p-4">
+    <div id="modal-word-form" class="fixed inset-0 bg-stone-900/50 backdrop-blur-xs hidden items-end sm:items-center justify-center z-50 p-0 sm:p-4">
         <div class="bg-white w-full max-w-md rounded-t-3xl sm:rounded-3xl p-6 space-y-4 shadow-xl max-h-[92dvh] overflow-y-auto no-scrollbar">
-            <div class="flex items-center justify-between border-b border-slate-100 pb-3">
-                <h3 id="modal-word-title" class="font-bold text-lg text-slate-900">新增英文生字</h3>
-                <button type="button" onclick="closeWordModal()" class="p-1.5 rounded-full bg-slate-100 text-slate-500 hover:bg-slate-200">
+            <div class="flex items-center justify-between border-b border-stone-100 pb-3">
+                <h3 id="modal-word-title" class="font-bold text-lg text-stone-900">新增英文生字</h3>
+                <button type="button" onclick="closeWordModal()" class="p-1.5 rounded-full bg-stone-100 text-stone-500 hover:bg-stone-200">
                     <i data-lucide="x" class="w-5 h-5"></i>
                 </button>
             </div>
@@ -324,12 +324,12 @@
 
                 <div class="grid grid-cols-3 gap-2.5">
                     <div class="col-span-2">
-                        <label for="input-word" class="block text-xs font-semibold text-slate-600 mb-1">英文單字 *</label>
-                        <input id="input-word" type="text" required placeholder="例如: eloquent" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                        <label for="input-word" class="block text-xs font-semibold text-stone-600 mb-1">英文單字 *</label>
+                        <input id="input-word" type="text" required placeholder="例如: eloquent" class="w-full px-3.5 py-2.5 rounded-xl bg-stone-50 border border-stone-200 text-sm focus:outline-none focus:ring-2 focus:ring-green-700">
                     </div>
                     <div>
-                        <label for="input-pos" class="block text-xs font-semibold text-slate-600 mb-1">詞性</label>
-                        <select id="input-pos" class="w-full px-2.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                        <label for="input-pos" class="block text-xs font-semibold text-stone-600 mb-1">詞性</label>
+                        <select id="input-pos" class="w-full px-2.5 py-2.5 rounded-xl bg-stone-50 border border-stone-200 text-sm focus:outline-none focus:ring-2 focus:ring-green-700">
                             <option value="n.">n. 名詞</option>
                             <option value="v.">v. 動詞</option>
                             <option value="adj." selected>adj. 形容詞</option>
@@ -340,30 +340,30 @@
                 </div>
 
                 <div>
-                    <label for="input-phonetic" class="block text-xs font-semibold text-slate-600 mb-1">音標（選填）</label>
-                    <input id="input-phonetic" type="text" placeholder="例如: /ˈel.ə.kwənt/" class="w-full px-3.5 py-2 rounded-xl bg-slate-50 border border-slate-200 text-sm font-mono focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                    <label for="input-phonetic" class="block text-xs font-semibold text-stone-600 mb-1">音標（選填）</label>
+                    <input id="input-phonetic" type="text" placeholder="例如: /ˈel.ə.kwənt/" class="w-full px-3.5 py-2 rounded-xl bg-stone-50 border border-stone-200 text-sm font-mono focus:outline-none focus:ring-2 focus:ring-green-700">
                 </div>
 
                 <div>
-                    <label for="input-meaning" class="block text-xs font-semibold text-slate-600 mb-1">中文解釋（選填）</label>
-                    <input id="input-meaning" type="text" placeholder="可留空；例如: 雄辯的；口才流利的" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                    <label for="input-meaning" class="block text-xs font-semibold text-stone-600 mb-1">中文解釋（選填）</label>
+                    <input id="input-meaning" type="text" placeholder="可留空；例如: 雄辯的；口才流利的" class="w-full px-3.5 py-2.5 rounded-xl bg-stone-50 border border-stone-200 text-sm focus:outline-none focus:ring-2 focus:ring-green-700">
                 </div>
 
                 <div>
-                    <label for="input-example" class="block text-xs font-semibold text-slate-600 mb-1">英文例句（選填）</label>
-                    <input id="input-example" type="text" placeholder="例如: She gave an eloquent speech." class="w-full px-3.5 py-2 rounded-xl bg-slate-50 border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                    <label for="input-example" class="block text-xs font-semibold text-stone-600 mb-1">英文例句（選填）</label>
+                    <input id="input-example" type="text" placeholder="例如: She gave an eloquent speech." class="w-full px-3.5 py-2 rounded-xl bg-stone-50 border border-stone-200 text-sm focus:outline-none focus:ring-2 focus:ring-green-700">
                 </div>
 
                 <div>
-                    <label for="input-example-meaning" class="block text-xs font-semibold text-slate-600 mb-1">例句中文翻譯（選填）</label>
-                    <input id="input-example-meaning" type="text" placeholder="例如: 她發表了一場雄辯的演說。" class="w-full px-3.5 py-2 rounded-xl bg-slate-50 border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                    <label for="input-example-meaning" class="block text-xs font-semibold text-stone-600 mb-1">例句中文翻譯（選填）</label>
+                    <input id="input-example-meaning" type="text" placeholder="例如: 她發表了一場雄辯的演說。" class="w-full px-3.5 py-2 rounded-xl bg-stone-50 border border-stone-200 text-sm focus:outline-none focus:ring-2 focus:ring-green-700">
                 </div>
 
                 <div class="pt-2 flex gap-2.5">
-                    <button type="button" onclick="previewFormWord()" class="px-4 py-3 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-600 font-semibold text-sm flex items-center gap-1.5 transition">
+                    <button type="button" onclick="previewFormWord()" class="px-4 py-3 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-green-800 font-semibold text-sm flex items-center gap-1.5 transition">
                         <i data-lucide="volume-2" class="w-4 h-4"></i> 試聽
                     </button>
-                    <button type="submit" class="flex-1 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-sm shadow-xs transition">
+                    <button type="submit" class="flex-1 py-3 rounded-xl bg-green-800 hover:bg-green-900 text-white font-semibold text-sm shadow-xs transition">
                         儲存生字
                     </button>
                 </div>
@@ -372,13 +372,13 @@
     </div>
 
     <!-- ==================== 彈窗 2：Tab 分隔 CSV 匯出 / 匯入 ==================== -->
-    <div id="modal-transfer" class="fixed inset-0 bg-slate-900/50 backdrop-blur-xs hidden items-end sm:items-center justify-center z-50 p-0 sm:p-4">
+    <div id="modal-transfer" class="fixed inset-0 bg-stone-900/50 backdrop-blur-xs hidden items-end sm:items-center justify-center z-50 p-0 sm:p-4">
         <div class="bg-white w-full max-w-md rounded-t-3xl sm:rounded-3xl p-6 space-y-4 shadow-xl max-h-[92dvh] overflow-y-auto no-scrollbar">
-            <div class="flex items-center justify-between border-b border-slate-100 pb-3">
-                <h3 class="font-bold text-lg text-slate-900 flex items-center gap-2">
-                    <i data-lucide="file-spreadsheet" class="w-5 h-5 text-indigo-600"></i> 匯出 / 匯入生字 (Tab CSV)
+            <div class="flex items-center justify-between border-b border-stone-100 pb-3">
+                <h3 class="font-bold text-lg text-stone-900 flex items-center gap-2">
+                    <i data-lucide="file-spreadsheet" class="w-5 h-5 text-green-800"></i> 匯出 / 匯入生字 (Tab CSV)
                 </h3>
-                <button type="button" onclick="closeTransferModal()" class="p-1.5 rounded-full bg-slate-100 text-slate-500 hover:bg-slate-200">
+                <button type="button" onclick="closeTransferModal()" class="p-1.5 rounded-full bg-stone-100 text-stone-500 hover:bg-stone-200">
                     <i data-lucide="x" class="w-5 h-5"></i>
                 </button>
             </div>
@@ -386,41 +386,41 @@
             <!-- 匯出區 -->
             <div class="space-y-2">
                 <div class="flex items-center justify-between">
-                    <h4 class="text-sm font-bold text-slate-800">匯出目前生字庫</h4>
-                    <span class="text-[11px] text-slate-400">UTF-8 BOM Tab 分隔</span>
+                    <h4 class="text-sm font-bold text-stone-800">匯出目前生字庫</h4>
+                    <span class="text-[11px] text-stone-400">UTF-8 BOM Tab 分隔</span>
                 </div>
                 <div class="grid grid-cols-2 gap-2.5">
-                    <button type="button" onclick="exportTabCsvFile()" class="py-2.5 px-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 active:scale-95 text-white font-semibold text-xs sm:text-sm flex items-center justify-center gap-1.5 transition">
+                    <button type="button" onclick="exportTabCsvFile()" class="py-2.5 px-3 rounded-xl bg-green-800 hover:bg-green-900 active:scale-95 text-white font-semibold text-xs sm:text-sm flex items-center justify-center gap-1.5 transition">
                         <i data-lucide="download" class="w-4 h-4"></i> 下載 CSV 檔
                     </button>
-                    <button type="button" onclick="copyTabCsvToClipboard()" class="py-2.5 px-3 rounded-xl bg-indigo-50 hover:bg-indigo-100 active:scale-95 text-indigo-700 border border-indigo-200 font-semibold text-xs sm:text-sm flex items-center justify-center gap-1.5 transition">
+                    <button type="button" onclick="copyTabCsvToClipboard()" class="py-2.5 px-3 rounded-xl bg-emerald-50 hover:bg-emerald-100 active:scale-95 text-green-900 border border-emerald-200 font-semibold text-xs sm:text-sm flex items-center justify-center gap-1.5 transition">
                         <i data-lucide="copy" class="w-4 h-4"></i> 複製 Tab 文字
                     </button>
                 </div>
             </div>
 
-            <hr class="border-slate-100">
+            <hr class="border-stone-100">
 
             <!-- 匯入區 -->
             <div class="space-y-3">
                 <div class="flex items-center justify-between gap-2">
-                    <h4 class="text-sm font-bold text-slate-800">匯入 Tab 分隔資料</h4>
-                    <select id="import-duplicate-mode" class="text-xs bg-slate-100 border border-slate-200 rounded-lg px-2 py-1 text-slate-700 font-medium focus:outline-none">
+                    <h4 class="text-sm font-bold text-stone-800">匯入 Tab 分隔資料</h4>
+                    <select id="import-duplicate-mode" class="text-xs bg-stone-100 border border-stone-200 rounded-lg px-2 py-1 text-stone-700 font-medium focus:outline-none">
                         <option value="overwrite">重複單字：覆蓋更新</option>
                         <option value="skip">重複單字：略過保留</option>
                     </select>
                 </div>
 
-                <label class="w-full py-3 px-4 rounded-2xl border-2 border-dashed border-slate-300 hover:border-indigo-400 bg-slate-50 hover:bg-indigo-50/40 cursor-pointer flex items-center justify-center gap-2 text-xs sm:text-sm font-semibold text-slate-600 transition">
-                    <i data-lucide="upload" class="w-4 h-4 text-indigo-600"></i>
+                <label class="w-full py-3 px-4 rounded-2xl border-2 border-dashed border-stone-300 hover:border-green-600 bg-stone-50 hover:bg-emerald-50/40 cursor-pointer flex items-center justify-center gap-2 text-xs sm:text-sm font-semibold text-stone-600 transition">
+                    <i data-lucide="upload" class="w-4 h-4 text-green-800"></i>
                     <span>選擇 .csv / .tsv / .txt 檔案</span>
                     <input id="input-csv-file" type="file" accept=".csv,.tsv,.txt,text/tab-separated-values,text/plain" onchange="handleCsvFileUpload(event)" class="hidden">
                 </label>
 
                 <div class="space-y-2">
-                    <label for="textarea-csv-paste" class="block text-xs font-medium text-slate-500">或直接貼上 Tab 分隔文字（中文解釋可留空）：</label>
-                    <textarea id="textarea-csv-paste" rows="4" placeholder="word&#9;pos&#9;phonetic&#9;meaning&#9;example&#9;exampleMeaning&#9;status" class="w-full p-3 rounded-2xl bg-slate-50 border border-slate-200 text-xs font-mono leading-relaxed focus:outline-none focus:ring-2 focus:ring-indigo-500"></textarea>
-                    <button type="button" onclick="handleCsvTextPaste()" class="w-full py-2.5 rounded-xl bg-slate-800 hover:bg-slate-900 active:scale-95 text-white font-semibold text-xs sm:text-sm transition">
+                    <label for="textarea-csv-paste" class="block text-xs font-medium text-stone-500">或直接貼上 Tab 分隔文字（中文解釋可留空）：</label>
+                    <textarea id="textarea-csv-paste" rows="4" placeholder="word&#9;pos&#9;phonetic&#9;meaning&#9;example&#9;exampleMeaning&#9;status" class="w-full p-3 rounded-2xl bg-stone-50 border border-stone-200 text-xs font-mono leading-relaxed focus:outline-none focus:ring-2 focus:ring-green-700"></textarea>
+                    <button type="button" onclick="handleCsvTextPaste()" class="w-full py-2.5 rounded-xl bg-green-900 hover:bg-green-950 active:scale-95 text-white font-semibold text-xs sm:text-sm transition">
                         匯入貼上的文字
                     </button>
                 </div>
@@ -429,45 +429,45 @@
     </div>
 
     <!-- ==================== 彈窗 3：加入主畫面說明 ==================== -->
-    <div id="modal-install" class="fixed inset-0 bg-slate-900/50 backdrop-blur-xs hidden items-center justify-center z-50 p-4">
+    <div id="modal-install" class="fixed inset-0 bg-stone-900/50 backdrop-blur-xs hidden items-center justify-center z-50 p-4">
         <div class="bg-white w-full max-w-sm rounded-3xl p-6 space-y-4 shadow-xl">
             <div class="flex items-center justify-between">
-                <h3 class="font-bold text-lg text-slate-900 flex items-center gap-2">
-                    <i data-lucide="smartphone" class="w-5 h-5 text-indigo-600"></i> 加入主畫面教學
+                <h3 class="font-bold text-lg text-stone-900 flex items-center gap-2">
+                    <i data-lucide="smartphone" class="w-5 h-5 text-green-800"></i> 加入主畫面教學
                 </h3>
-                <button type="button" onclick="closeInstallModal()" class="p-1.5 rounded-full bg-slate-100 text-slate-500">
+                <button type="button" onclick="closeInstallModal()" class="p-1.5 rounded-full bg-stone-100 text-stone-500">
                     <i data-lucide="x" class="w-4 h-4"></i>
                 </button>
             </div>
 
-            <p class="text-xs text-slate-600 leading-relaxed">
+            <p class="text-xs text-stone-600 leading-relaxed">
                 建議透過 <strong>HTTPS</strong> 網址開啟本頁面，即可將「英文生字隨身學」加入手機主畫面，以全螢幕 App 體驗使用並離線保留生字進度：
             </p>
 
             <div class="space-y-2.5 text-xs">
-                <div class="p-3 rounded-2xl bg-slate-50 border border-slate-200 space-y-1">
-                    <p class="font-bold text-slate-800">🍎 iPhone / iPad (Safari)</p>
-                    <p class="text-slate-600">1. 點擊底部工具列的「分享」按鈕</p>
-                    <p class="text-slate-600">2. 往下捲動並點選「加入主畫面」</p>
-                    <p class="text-slate-600">3. 點擊右上角「新增」完成安裝</p>
+                <div class="p-3 rounded-2xl bg-stone-50 border border-stone-200 space-y-1">
+                    <p class="font-bold text-stone-800">🍎 iPhone / iPad (Safari)</p>
+                    <p class="text-stone-600">1. 點擊底部工具列的「分享」按鈕</p>
+                    <p class="text-stone-600">2. 往下捲動並點選「加入主畫面」</p>
+                    <p class="text-stone-600">3. 點擊右上角「新增」完成安裝</p>
                 </div>
 
-                <div class="p-3 rounded-2xl bg-slate-50 border border-slate-200 space-y-1">
-                    <p class="font-bold text-slate-800">🤖 Android (Chrome)</p>
-                    <p class="text-slate-600">1. 點擊右上角「⋮」選單按鈕</p>
-                    <p class="text-slate-600">2. 選擇「安裝應用程式」或「加到主畫面」</p>
-                    <p class="text-slate-600">3. 依照提示確認即可在桌面開啟</p>
+                <div class="p-3 rounded-2xl bg-stone-50 border border-stone-200 space-y-1">
+                    <p class="font-bold text-stone-800">🤖 Android (Chrome)</p>
+                    <p class="text-stone-600">1. 點擊右上角「⋮」選單按鈕</p>
+                    <p class="text-stone-600">2. 選擇「安裝應用程式」或「加到主畫面」</p>
+                    <p class="text-stone-600">3. 依照提示確認即可在桌面開啟</p>
                 </div>
             </div>
 
-            <button type="button" onclick="closeInstallModal()" class="w-full py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-sm transition">
+            <button type="button" onclick="closeInstallModal()" class="w-full py-2.5 rounded-xl bg-green-800 hover:bg-green-900 text-white font-semibold text-sm transition">
                 知道了
             </button>
         </div>
     </div>
 
     <!-- 提示訊息 Toast -->
-    <div id="toast" class="fixed top-16 left-1/2 -translate-x-1/2 bg-slate-800 text-white text-xs font-medium px-4 py-2.5 rounded-full shadow-lg opacity-0 pointer-events-none transition-opacity duration-300 z-50 whitespace-nowrap">
+    <div id="toast" class="fixed top-16 left-1/2 -translate-x-1/2 bg-green-950 text-white text-xs font-medium px-4 py-2.5 rounded-full shadow-lg opacity-0 pointer-events-none transition-opacity duration-300 z-50 whitespace-nowrap">
         提示訊息
     </div>
 
@@ -878,15 +878,15 @@
                 if (navBtn) {
                     const labelSpan = navBtn.querySelector('span');
                     if (isActive) {
-                        navBtn.classList.remove('text-slate-400', 'hover:text-slate-600');
-                        navBtn.classList.add('text-indigo-600');
+                        navBtn.classList.remove('text-stone-400', 'hover:text-stone-600');
+                        navBtn.classList.add('text-green-800');
                         if (labelSpan) {
                             labelSpan.classList.remove('font-medium');
                             labelSpan.classList.add('font-bold');
                         }
                     } else {
-                        navBtn.classList.remove('text-indigo-600');
-                        navBtn.classList.add('text-slate-400', 'hover:text-slate-600');
+                        navBtn.classList.remove('text-green-800');
+                        navBtn.classList.add('text-stone-400', 'hover:text-stone-600');
                         if (labelSpan) {
                             labelSpan.classList.remove('font-bold');
                             labelSpan.classList.add('font-medium');
@@ -923,11 +923,11 @@
             const btnReview = document.getElementById('filter-review');
 
             if (filterType === 'all') {
-                btnAll.className = 'px-3 py-1 rounded-lg bg-white text-indigo-600 shadow-xs transition';
-                btnReview.className = 'px-3 py-1 rounded-lg text-slate-600 transition';
+                btnAll.className = 'px-3 py-1 rounded-lg bg-white text-green-800 font-semibold shadow-xs transition';
+                btnReview.className = 'px-3 py-1 rounded-lg text-stone-600 transition';
             } else {
-                btnReview.className = 'px-3 py-1 rounded-lg bg-white text-indigo-600 shadow-xs transition';
-                btnAll.className = 'px-3 py-1 rounded-lg text-slate-600 transition';
+                btnReview.className = 'px-3 py-1 rounded-lg bg-white text-green-800 font-semibold shadow-xs transition';
+                btnAll.className = 'px-3 py-1 rounded-lg text-stone-600 transition';
             }
 
             renderFlashcard();
@@ -948,7 +948,7 @@
             if (!cards.length) {
                 counterEl.textContent = '0 / 0';
                 document.getElementById('card-status-badge').textContent = '已完成';
-                document.getElementById('card-status-badge').className = 'text-xs font-semibold px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-700';
+                document.getElementById('card-status-badge').className = 'text-xs font-semibold px-2.5 py-1 rounded-full bg-emerald-100 text-green-900';
                 document.getElementById('card-pos').textContent = '—';
                 document.getElementById('card-word').textContent = cardFilter === 'review' ? '全部已學會！' : '尚無生字';
                 document.getElementById('card-phonetic').textContent = '';
@@ -977,10 +977,10 @@
             const badgeEl = document.getElementById('card-status-badge');
             if (item.status === 'learned') {
                 badgeEl.textContent = '已學會';
-                badgeEl.className = 'text-xs font-semibold px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-700';
+                badgeEl.className = 'text-xs font-semibold px-2.5 py-1 rounded-full bg-green-800 text-white';
             } else {
                 badgeEl.textContent = '需要複習';
-                badgeEl.className = 'text-xs font-semibold px-2.5 py-1 rounded-full bg-amber-100 text-amber-700';
+                badgeEl.className = 'text-xs font-semibold px-2.5 py-1 rounded-full bg-emerald-100 text-green-900';
             }
 
             document.getElementById('card-pos').textContent = item.pos || 'n.';
@@ -992,10 +992,10 @@
             const meaningEl = document.getElementById('card-meaning');
             if (hasMeaning) {
                 meaningEl.textContent = item.meaning;
-                meaningEl.classList.remove('text-indigo-300', 'italic');
+                meaningEl.classList.remove('text-emerald-300', 'italic');
             } else {
                 meaningEl.textContent = '（未填寫中文解釋）';
-                meaningEl.classList.add('text-indigo-300', 'italic');
+                meaningEl.classList.add('text-emerald-300', 'italic');
             }
 
             const speakZhBtn = document.getElementById('btn-card-speak-chinese');
@@ -1099,7 +1099,7 @@
 
             if (!filtered.length) {
                 container.innerHTML = `
-                    <div class="bg-white rounded-2xl p-8 text-center border border-slate-200 text-slate-400 text-sm">
+                    <div class="bg-white rounded-2xl p-8 text-center border border-emerald-900/15 text-stone-400 text-sm">
                         ${keyword ? '找不到符合搜尋條件的生字' : '目前生字庫是空的，點擊右上角「新增」加入單字吧！'}
                     </div>
                 `;
@@ -1109,41 +1109,41 @@
             container.innerHTML = filtered.map(item => {
                 const hasMeaning = Boolean(String(item.meaning || '').trim());
                 const statusBadge = item.status === 'learned'
-                    ? '<span class="text-[11px] font-semibold px-2 py-0.5 rounded-md bg-emerald-50 text-emerald-700">已學會</span>'
-                    : '<span class="text-[11px] font-semibold px-2 py-0.5 rounded-md bg-amber-50 text-amber-700">需要複習</span>';
+                    ? '<span class="text-[11px] font-semibold px-2 py-0.5 rounded-md bg-green-800 text-white">已學會</span>'
+                    : '<span class="text-[11px] font-semibold px-2 py-0.5 rounded-md bg-emerald-100 text-green-900">需要複習</span>';
 
                 return `
-                    <div class="bg-white rounded-2xl p-4 border border-slate-200/90 shadow-2xs flex items-start justify-between gap-3">
+                    <div class="bg-white rounded-2xl p-4 border border-emerald-900/15 shadow-2xs flex items-start justify-between gap-3">
                         <div class="flex-1 min-w-0 space-y-1">
                             <div class="flex items-center gap-2 flex-wrap">
-                                <h3 class="font-bold text-base sm:text-lg text-slate-900 break-words">${escapeHtml(item.word)}</h3>
-                                <span class="text-[11px] font-medium px-2 py-0.5 rounded-md bg-slate-100 text-slate-600">${escapeHtml(item.pos)}</span>
+                                <h3 class="font-bold text-base sm:text-lg text-stone-900 break-words">${escapeHtml(item.word)}</h3>
+                                <span class="text-[11px] font-medium px-2 py-0.5 rounded-md bg-emerald-50 text-green-900 border border-emerald-200/60">${escapeHtml(item.pos)}</span>
                                 ${statusBadge}
                             </div>
-                            ${item.phonetic ? `<p class="text-xs font-mono text-slate-400">${escapeHtml(item.phonetic)}</p>` : ''}
+                            ${item.phonetic ? `<p class="text-xs font-mono text-stone-400">${escapeHtml(item.phonetic)}</p>` : ''}
                             ${hasMeaning
-                                ? `<p class="text-sm font-medium text-slate-800 break-words">${escapeHtml(item.meaning)}</p>`
-                                : `<p class="text-xs text-slate-400 italic">（未填寫中文解釋）</p>`}
-                            ${item.example ? `<p class="text-xs text-slate-500 pt-0.5 break-words">${escapeHtml(item.example)}</p>` : ''}
-                            ${item.exampleMeaning ? `<p class="text-xs text-slate-400 break-words">${escapeHtml(item.exampleMeaning)}</p>` : ''}
+                                ? `<p class="text-sm font-medium text-stone-800 break-words">${escapeHtml(item.meaning)}</p>`
+                                : `<p class="text-xs text-stone-400 italic">（未填寫中文解釋）</p>`}
+                            ${item.example ? `<p class="text-xs text-stone-500 pt-0.5 break-words">${escapeHtml(item.example)}</p>` : ''}
+                            ${item.exampleMeaning ? `<p class="text-xs text-stone-400 break-words">${escapeHtml(item.exampleMeaning)}</p>` : ''}
                         </div>
 
                         <div class="flex flex-col items-center gap-1.5 shrink-0">
-                            <button type="button" onclick="speakEnglish('${escapeJs(item.word)}', this)" class="w-9 h-9 rounded-full bg-indigo-50 hover:bg-indigo-100 active:scale-90 text-indigo-600 flex items-center justify-center transition" title="朗讀英文">
+                            <button type="button" onclick="speakEnglish('${escapeJs(item.word)}', this)" class="w-9 h-9 rounded-full bg-emerald-50 hover:bg-emerald-100 active:scale-90 text-green-800 flex items-center justify-center transition" title="朗讀英文">
                                 <i data-lucide="volume-2" class="w-4 h-4"></i>
                             </button>
                             ${hasMeaning
-                                ? `<button type="button" onclick="speakChineseMandarin('${escapeJs(item.meaning)}', this)" class="px-2 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 active:scale-90 text-[11px] font-semibold text-slate-700 transition" title="朗讀中文（普通話）">
+                                ? `<button type="button" onclick="speakChineseMandarin('${escapeJs(item.meaning)}', this)" class="px-2 py-1 rounded-lg bg-emerald-50/80 hover:bg-emerald-100 active:scale-90 text-[11px] font-semibold text-green-950 transition" title="朗讀中文（普通話）">
                                     中
                                 </button>`
-                                : `<span class="px-2 py-1 rounded-lg bg-slate-50 text-[11px] font-medium text-slate-300 select-none" title="未填寫中文解釋">
+                                : `<span class="px-2 py-1 rounded-lg bg-stone-50 text-[11px] font-medium text-stone-300 select-none" title="未填寫中文解釋">
                                     中
                                 </span>`}
                             <div class="flex items-center gap-1 pt-0.5">
-                                <button type="button" onclick="openEditModal('${escapeJs(item.id)}')" class="p-1.5 text-slate-400 hover:text-indigo-600 active:scale-90 transition" title="編輯生字">
+                                <button type="button" onclick="openEditModal('${escapeJs(item.id)}')" class="p-1.5 text-stone-400 hover:text-green-800 active:scale-90 transition" title="編輯生字">
                                     <i data-lucide="pencil" class="w-3.5 h-3.5"></i>
                                 </button>
-                                <button type="button" onclick="deleteVocabItem('${escapeJs(item.id)}')" class="p-1.5 text-slate-400 hover:text-rose-500 active:scale-90 transition" title="刪除生字">
+                                <button type="button" onclick="deleteVocabItem('${escapeJs(item.id)}')" class="p-1.5 text-stone-400 hover:text-rose-500 active:scale-90 transition" title="刪除生字">
                                     <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
                                 </button>
                             </div>
@@ -1521,7 +1521,7 @@
                 const hasMeaning = Boolean(String(choice.meaning || '').trim());
                 const displayMeaning = hasMeaning ? choice.meaning : '（未填寫中文解釋）';
                 return `
-                    <button type="button" data-choice-id="${escapeHtml(choice.id)}" onclick="handleQuizChoice('${escapeJs(choice.id)}', this)" class="w-full text-left p-3 rounded-2xl bg-slate-50 hover:bg-indigo-50 active:scale-[0.99] border border-slate-200 text-xs sm:text-sm ${hasMeaning ? 'font-medium text-slate-800' : 'italic text-slate-400'} transition">
+                    <button type="button" data-choice-id="${escapeHtml(choice.id)}" onclick="handleQuizChoice('${escapeJs(choice.id)}', this)" class="w-full text-left p-3 rounded-2xl bg-stone-50 hover:bg-emerald-50 active:scale-[0.99] border border-stone-200 text-xs sm:text-sm ${hasMeaning ? 'font-medium text-stone-800' : 'italic text-stone-400'} transition">
                         ${escapeHtml(displayMeaning)}
                     </button>
                 `;
