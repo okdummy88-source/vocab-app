@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <!-- 確保手機畫面比例與安全區域適配 -->
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
     <title>英文生字隨身學</title>
 
     <!-- PWA 設定：支援 iPhone Safari 與 Android Chrome 加入主畫面 -->
@@ -113,7 +113,7 @@
 
         <!-- ---------------- 分頁 1：生字卡 ---------------- -->
         <section id="tab-flashcards" class="h-full flex flex-col justify-between pb-1 gap-2.5">
-            <!-- 篩選列與目前索引計數器 (無頂部進度條) -->
+            <!-- 篩選列與目前索引計數器 -->
             <div class="flex items-center justify-between shrink-0">
                 <div class="inline-flex rounded-xl bg-emerald-950/10 p-1 text-xs font-medium">
                     <button id="filter-all" type="button" onclick="setCardFilter('all')" class="px-3 py-1 rounded-lg bg-white text-green-800 font-semibold shadow-xs transition">
@@ -167,7 +167,7 @@
                         </div>
                     </div>
 
-                    <!-- 卡片背面 (無底部翻面提示文字) -->
+                    <!-- 卡片背面 -->
                     <div class="absolute inset-0 backface-hidden rotate-y-180 bg-green-950 text-white rounded-3xl shadow-md p-5 flex flex-col justify-between">
                         <div class="flex items-center justify-between border-b border-emerald-800/70 pb-3 shrink-0">
                             <div class="flex items-center gap-2 min-w-0">
@@ -196,7 +196,7 @@
                                 </button>
                             </div>
 
-                            <!-- 實用例句 + 朗讀例句 -->
+                            <!-- 實用例句 + 朗讀例句 (放大背面例句字體) -->
                             <div class="bg-emerald-900/70 rounded-2xl p-3.5 border border-emerald-800/80 space-y-2">
                                 <div class="flex items-center justify-between gap-2">
                                     <span class="text-xs font-medium text-emerald-300">實用例句</span>
@@ -262,8 +262,8 @@
         </section>
 
         <!-- ---------------- 分頁 3：小測驗 (僅聽音辨義選擇題) ---------------- -->
-        <section id="tab-quiz" class="hidden h-full flex flex-col justify-between pb-1 gap-2.5">
-            <div class="my-auto bg-white rounded-3xl shadow-sm border border-emerald-900/15 p-4 sm:p-5 space-y-3 overflow-y-auto no-scrollbar">
+        <section id="tab-quiz" class="hidden h-full flex flex-col justify-between pb-1 gap-2">
+            <div class="bg-white rounded-3xl shadow-sm border border-emerald-900/15 p-4 space-y-2.5 overflow-y-auto no-scrollbar">
                 <div class="flex items-center justify-between text-xs text-stone-500">
                     <span>測驗得分：<strong id="quiz-score" class="text-green-800 text-sm">0</strong></span>
                     <span>聽音辨義（選擇題）</span>
@@ -274,8 +274,6 @@
                     <button id="btn-quiz-speak" type="button" onclick="speakQuizWord(this)" class="w-14 h-14 mx-auto rounded-full bg-emerald-50 hover:bg-emerald-100 active:scale-95 text-green-800 border-2 border-emerald-300 flex items-center justify-center transition" title="重播英文發音">
                         <i data-lucide="volume-2" class="w-6 h-6"></i>
                     </button>
-                    <p class="text-[11px] text-stone-400">點擊圖示重播英文發音</p>
-                    <p id="quiz-phonetic" class="text-xs font-mono text-stone-500 hidden"></p>
                 </div>
 
                 <!-- 四選一選項 -->
@@ -1114,31 +1112,24 @@
 
                 return `
                     <div class="bg-white rounded-2xl p-4 border border-emerald-900/15 shadow-2xs flex items-start justify-between gap-3">
-                        <div class="flex-1 min-w-0 space-y-1">
+                        <div class="flex-1 min-w-0 space-y-1.5">
                             <div class="flex items-center gap-2 flex-wrap">
-                                <h3 class="font-bold text-base sm:text-lg text-stone-900 break-words">${escapeHtml(item.word)}</h3>
+                                <h3 class="font-bold text-xl sm:text-2xl text-stone-900 break-words leading-snug">${escapeHtml(item.word)}</h3>
                                 <span class="text-[11px] font-medium px-2 py-0.5 rounded-md bg-emerald-50 text-green-900 border border-emerald-200/60">${escapeHtml(item.pos)}</span>
                                 ${statusBadge}
                             </div>
                             ${item.phonetic ? `<p class="text-xs font-mono text-stone-400">${escapeHtml(item.phonetic)}</p>` : ''}
                             ${hasMeaning
-                                ? `<p class="text-sm font-medium text-stone-800 break-words">${escapeHtml(item.meaning)}</p>`
-                                : `<p class="text-xs text-stone-400 italic">（未填寫中文解釋）</p>`}
-                            ${item.example ? `<p class="text-xs text-stone-500 pt-0.5 break-words">${escapeHtml(item.example)}</p>` : ''}
-                            ${item.exampleMeaning ? `<p class="text-xs text-stone-400 break-words">${escapeHtml(item.exampleMeaning)}</p>` : ''}
+                                ? `<p class="text-base sm:text-lg font-semibold text-stone-800 break-words leading-snug">${escapeHtml(item.meaning)}</p>`
+                                : `<p class="text-sm text-stone-400 italic">（未填寫中文解釋）</p>`}
+                            ${item.example ? `<p class="text-sm sm:text-base text-stone-600 pt-0.5 break-words leading-relaxed">${escapeHtml(item.example)}</p>` : ''}
+                            ${item.exampleMeaning ? `<p class="text-sm sm:text-base text-stone-500 break-words leading-relaxed">${escapeHtml(item.exampleMeaning)}</p>` : ''}
                         </div>
 
                         <div class="flex flex-col items-center gap-1.5 shrink-0">
                             <button type="button" onclick="speakEnglish('${escapeJs(item.word)}', this)" class="w-9 h-9 rounded-full bg-emerald-50 hover:bg-emerald-100 active:scale-90 text-green-800 flex items-center justify-center transition" title="朗讀英文">
                                 <i data-lucide="volume-2" class="w-4 h-4"></i>
                             </button>
-                            ${hasMeaning
-                                ? `<button type="button" onclick="speakChineseMandarin('${escapeJs(item.meaning)}', this)" class="px-2 py-1 rounded-lg bg-emerald-50/80 hover:bg-emerald-100 active:scale-90 text-[11px] font-semibold text-green-950 transition" title="朗讀中文（普通話）">
-                                    中
-                                </button>`
-                                : `<span class="px-2 py-1 rounded-lg bg-stone-50 text-[11px] font-medium text-stone-300 select-none" title="未填寫中文解釋">
-                                    中
-                                </span>`}
                             <div class="flex items-center gap-1 pt-0.5">
                                 <button type="button" onclick="openEditModal('${escapeJs(item.id)}')" class="p-1.5 text-stone-400 hover:text-green-800 active:scale-90 transition" title="編輯生字">
                                     <i data-lucide="pencil" class="w-3.5 h-3.5"></i>
@@ -1489,21 +1480,16 @@
         function nextQuizQuestion() {
             quizAnswered = false;
             const feedbackEl = document.getElementById('quiz-feedback');
-            const phoneticEl = document.getElementById('quiz-phonetic');
             const optionsContainer = document.getElementById('quiz-options-container');
 
             if (feedbackEl) {
-                feedbackEl.className = 'hidden p-3 rounded-2xl text-center text-xs sm:text-sm font-semibold';
+                feedbackEl.className = 'hidden p-3.5 rounded-2xl text-center text-base sm:text-lg font-bold leading-snug';
                 feedbackEl.textContent = '';
-            }
-            if (phoneticEl) {
-                phoneticEl.classList.add('hidden');
-                phoneticEl.textContent = '';
             }
 
             if (!vocabItems.length) {
                 currentQuizItem = null;
-                optionsContainer.innerHTML = '<p class="text-center text-xs text-slate-400 py-4">請先新增生字後再進行測驗</p>';
+                optionsContainer.innerHTML = '<p class="text-center text-xs text-stone-400 py-4">請先新增生字後再進行測驗</p>';
                 return;
             }
 
@@ -1521,7 +1507,7 @@
                 const hasMeaning = Boolean(String(choice.meaning || '').trim());
                 const displayMeaning = hasMeaning ? choice.meaning : '（未填寫中文解釋）';
                 return `
-                    <button type="button" data-choice-id="${escapeHtml(choice.id)}" onclick="handleQuizChoice('${escapeJs(choice.id)}', this)" class="w-full text-left p-3 rounded-2xl bg-stone-50 hover:bg-emerald-50 active:scale-[0.99] border border-stone-200 text-xs sm:text-sm ${hasMeaning ? 'font-medium text-stone-800' : 'italic text-stone-400'} transition">
+                    <button type="button" data-choice-id="${escapeHtml(choice.id)}" onclick="handleQuizChoice('${escapeJs(choice.id)}', this)" class="w-full text-left p-3.5 rounded-2xl bg-stone-50 hover:bg-emerald-50 active:scale-[0.99] border border-stone-200 text-base sm:text-lg leading-snug ${hasMeaning ? 'font-semibold text-stone-800' : 'italic text-stone-400'} transition">
                         ${escapeHtml(displayMeaning)}
                     </button>
                 `;
@@ -1544,25 +1530,19 @@
             if (quizAnswered || !currentQuizItem) return;
             quizAnswered = true;
 
-            const phoneticEl = document.getElementById('quiz-phonetic');
-            if (phoneticEl && currentQuizItem.phonetic) {
-                phoneticEl.textContent = currentQuizItem.phonetic;
-                phoneticEl.classList.remove('hidden');
-            }
-
             const allOptionButtons = document.querySelectorAll('#quiz-options-container button[data-choice-id]');
             allOptionButtons.forEach(btn => {
                 btn.disabled = true;
-                btn.classList.remove('hover:bg-indigo-50', 'bg-slate-50', 'text-slate-800', 'border-slate-200');
+                btn.classList.remove('hover:bg-emerald-50', 'bg-stone-50', 'text-stone-800', 'border-stone-200');
                 const btnId = btn.getAttribute('data-choice-id');
                 if (btnId === currentQuizItem.id) {
                     // 正確答案亮起綠色
-                    btn.className = 'w-full text-left p-3 rounded-2xl bg-emerald-500 text-white border border-emerald-600 text-xs sm:text-sm font-semibold transition';
+                    btn.className = 'w-full text-left p-3.5 rounded-2xl bg-emerald-600 text-white border border-emerald-700 text-base sm:text-lg leading-snug font-semibold transition';
                 } else if (btnId === selectedId) {
                     // 答錯所選選項顯示紅色
-                    btn.className = 'w-full text-left p-3 rounded-2xl bg-rose-500 text-white border border-rose-600 text-xs sm:text-sm font-semibold transition';
+                    btn.className = 'w-full text-left p-3.5 rounded-2xl bg-rose-600 text-white border border-rose-700 text-base sm:text-lg leading-snug font-semibold transition';
                 } else {
-                    btn.className = 'w-full text-left p-3 rounded-2xl bg-slate-50 text-slate-400 border border-slate-200 opacity-65 text-xs sm:text-sm transition';
+                    btn.className = 'w-full text-left p-3.5 rounded-2xl bg-stone-50 text-stone-400 border border-stone-200 opacity-65 text-base sm:text-lg leading-snug transition';
                 }
             });
 
@@ -1573,12 +1553,12 @@
                 if (scoreEl) scoreEl.textContent = String(quizScore);
 
                 if (feedbackEl) {
-                    feedbackEl.className = 'p-3 rounded-2xl bg-emerald-50 text-emerald-700 border border-emerald-200 text-center text-xs sm:text-sm font-semibold';
+                    feedbackEl.className = 'p-3.5 rounded-2xl bg-emerald-50 text-emerald-800 border border-emerald-200 text-center text-base sm:text-lg font-bold leading-snug';
                     feedbackEl.textContent = `答對了！單字是「${currentQuizItem.word}」`;
                 }
             } else {
                 if (feedbackEl) {
-                    feedbackEl.className = 'p-3 rounded-2xl bg-rose-50 text-rose-700 border border-rose-200 text-center text-xs sm:text-sm font-semibold';
+                    feedbackEl.className = 'p-3.5 rounded-2xl bg-rose-50 text-rose-700 border border-rose-200 text-center text-base sm:text-lg font-bold leading-snug';
                     feedbackEl.textContent = `答錯了！正確單字是「${currentQuizItem.word}」`;
                 }
             }
